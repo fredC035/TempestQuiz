@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Quiz Game</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+	<!-- SETTINGS BUTTON -->
+	<button id="settings-btn" class="settings-btn" aria-label="Settings">
+		<span class="burger-line"></span>
+		<span class="burger-line"></span>
+		<span class="burger-line"></span>
+	</button>
+
+	<!-- SETTINGS MODAL -->
+	<div id="settings-modal" class="settings-modal">
+		<div class="settings-content">
+			<h2>Settings</h2>
+
+			<div class="setting-item">
+				<label for="sound-toggle">
+					<span class="setting-icon">🔊</span>
+					Sound Effects
+				</label>
+				<label class="toggle-switch">
+					<input type="checkbox" id="sound-toggle" checked>
+					<span class="toggle-slider"></span>
+				</label>
+			</div>
+
+			<div class="setting-item">
+				<label for="music-toggle">
+					<span class="setting-icon">🎵</span>
+					Background Music
+				</label>
+				<label class="toggle-switch">
+					<input type="checkbox" id="music-toggle" checked>
+					<span class="toggle-slider"></span>
+				</label>
+			</div>
+
+			<div class="setting-buttons">
+				<button id="restart-game-btn" class="setting-btn restart-btn">Restart Quiz</button>
+				<button id="quit-game-btn" class="setting-btn quit-btn">Back to Main Menu</button>
+			</div>
+
+			<button id="close-settings-btn" class="close-settings-btn">Close</button>
+		</div>
+	</div>
+
+	<div class="container">
+		<div class="screen active" id="start-screen">
+			<h1>Quiz Time!</h1>
+			<p>Test your knowledge with these fun questions</p>
+
+			<div class="difficulty-selector">
+				<h3>Select Difficulty</h3>
+				<div class="difficulty-buttons">
+					<button class="difficulty-btn easy-btn active" data-difficulty="easy">
+						<span class="difficulty-name">Easy</span>
+						<span class="difficulty-info">10 Questions</span>
+					</button>
+					<button class="difficulty-btn medium-btn" data-difficulty="medium">
+						<span class="difficulty-name">Medium</span>
+						<span class="difficulty-info">15 Questions</span>
+					</button>
+					<button class="difficulty-btn hard-btn" data-difficulty="hard">
+						<span class="difficulty-name">Hard</span>
+						<span class="difficulty-info">25 Questions</span>
+					</button>
+				</div>
+			</div>
+
+			<button id="start-btn">Start Quiz</button>
+		</div>
+
+		<!-- QUIZ SCREEN -->
+		<div class="screen" id="quiz-screen">
+			<div class="quiz-header">
+				<h2 id="question-text">Question goes here</h2>
+
+				<div class="quiz-info">
+					<p>
+						Question <span id="current-question">1</span> of
+						<span id="total-questions">5</span>
+					</p>
+
+					<p>Score: <span id="score">0</span></p>
+				</div>
+			</div>
+
+			<div id="answers-container" class="answers-container"></div>
+
+			<div class="progress-bar">
+				<div id="progress" class="progress"></div>
+			</div>
+		</div>
+
+		<!-- RESULT SCREEN -->
+		<div id="result-screen" class="screen">
+			<h1>Quiz Results</h1>
+
+			<div class="result-info">
+				<p>
+					You scored <span id="final-score">0</span> out of
+					<span id="max-score">5</span>
+				</p>
+
+				<div id="result-message">Good job!</div>
+			</div>
+
+			<div id="wrong-answers-container"></div>
+
+			<button id="restart-btn">Restart Quiz</button>
+			<button id="share-btn" class="share-btn">Share Score</button>
+		</div>
+	</div>
+
+	<script src="script.js"></script>
+</body>
+
+</html>
